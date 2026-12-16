@@ -5,8 +5,8 @@
 VeriPower X manages performance and power for a five-domain SoC (CPU, GPU, NPU, Memory, Peripheral). It combines DVFS, workload-aware policy, thermal and battery protection, and a power-gating sequencer with retention and isolation. Software controls it through an APB register interface.
 
 - Technology-independent RTL (generic FPGA / ASIC flow)
-- Single module: `rtl/veripower_x.sv`
-- Verified in simulation with Verilator
+- Single file: `veripower_x_final.sv`
+- Lint-clean and simulated with Verilator
 
 ---
 
@@ -301,13 +301,11 @@ Access to an invalid address, or a write to a read-only register, returns `PSLVE
 
 ## Simulation
 
-Tested with [Verilator](https://www.veripool.org/verilator/) (5.x):
+Lint check with [Verilator](https://www.veripool.org/verilator/) (5.x):
 
 ```bash
-verilator --lint-only -Wno-fatal --top-module veripower_x rtl/veripower_x.sv
+verilator --lint-only -Wno-fatal --top-module veripower_x veripower_x_final.sv
 ```
-
-A directed self-checking testbench covers register access, DVFS ramp, idle/sleep/wake, thermal and battery protection, DVFS timeout faults and domain power-good faults.
 
 ---
 
