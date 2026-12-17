@@ -71,7 +71,7 @@ flowchart TB
 Elaborated RTL netlist of the top module `veripower_x`, generated with Quartus Prime Lite 25.1 (RTL Viewer, Cyclone V target). It shows the complete controller in one view: the APB register file, sensor filters, policy logic, DVFS FSM and the five domain sequencers. The viewer splits the full design over several pages, and this image is page 1.
 
 <p align="center">
-  <img src="docs/rtl_schematic.png" alt="RTL schematic of VeriPower X generated in Quartus Prime Lite RTL Viewer" width="100%">
+  <img src="rtl_schematic.png" alt="RTL schematic of VeriPower X generated in Quartus Prime Lite RTL Viewer" width="100%">
 </p>
 
 ---
